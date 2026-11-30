@@ -1,27 +1,20 @@
 # RealJaenLab
 
-RealJaenLab is a clean internal development application for football-video research.
+A local football video lab for annotating pitch lines in real match footage. The Supervisor brings video playback, frame stepping and an experimental pitch calibration workspace together in one browser window.
 
-All previous football-analysis research has been removed from the active tree. Development is restarting from zero; Git history remains the archive for earlier work.
-
-The clean Supervisor shell contains three development workspaces:
-
-- **VIDEO**: local media library, playback, seeking, and frame-by-frame navigation;
-- **PREVIEW**: generic space for future result visualization;
-- **CALIBRACIÓN**: generic space reserved for a future calibration approach.
-
-- local media library and match/video management;
-- lossless MP4 uploads and registration of local input videos;
-- video playback, seeking, and frame-by-frame navigation.
-
-No football-analysis or computer-vision functionality is currently implemented.
+**VIDEO** manages the local MP4 library. From there you can capture a frame and open it in **TEST**, mark visible pitch lines and inspect a projected pitch. **PREVIEW** and **CALIBRACIÓN** are separate development spaces. Player detection and tracking remain outside the current app.
 
 ## Run locally
 
-Install the dependencies from `supervisor/requirements.txt`, then run:
+From the repository root, install the Python dependencies in a virtual environment and start FastAPI:
 
 ```bash
-uvicorn supervisor.app:app --reload
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r supervisor/requirements.txt
+python -m uvicorn supervisor.app:app --reload
 ```
 
-Open the local URL printed by Uvicorn and import or organize an MP4 from the media library.
+Open [127.0.0.1:8000](http://127.0.0.1:8000) and add a local MP4 in the video workspace. FFprobe is used for video metadata when available.
+
+The [field lab notes](docs/field-lab.md) point to the current geometry code and the original calibration plan.
